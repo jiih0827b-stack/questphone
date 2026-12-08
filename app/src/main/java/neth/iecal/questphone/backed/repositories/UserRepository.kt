@@ -252,7 +252,11 @@ class UserRepository @Inject constructor(
         questRepository.deleteAll()
         statsRepository.deleteAll()
 
-        Supabase.supabase.auth.signOut()
+        try {
+            Supabase.supabase.auth.signOut()
+        } catch (e: Exception) {
+            Log.d("UserRepository", "No session to sign out of: ${e.message}")
+        }
 
     }
 
